@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #f9fafb;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --border-color: #e5e7eb;
+  --border-light: #f3f4f6;
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #334155;
+  --border-light: #1e293b;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 타임슬롯 그리드 스타일 */
+.timeslot-grid {
+  @apply border border-gray-200 rounded-lg overflow-hidden;
+}
+
+.time-row {
+  @apply flex border-b border-gray-100 last:border-b-0;
+}
+
+.time-label {
+  @apply w-20 flex-shrink-0 py-2 px-3 bg-gray-50 text-sm text-gray-600 border-r border-gray-200;
+}
+
+.slot-cell {
+  @apply flex-1 min-h-[40px] border-r border-gray-100 last:border-r-0 cursor-pointer transition-colors;
+}
+
+.slot-cell:hover:not(.occupied) {
+  @apply bg-blue-50;
+}
+
+.slot-cell.occupied {
+  @apply bg-blue-500 text-white cursor-default;
+}
+
+.slot-cell.selected {
+  @apply bg-blue-200;
+}
+
+/* 애니메이션 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide-enter-from {
+  transform: translateX(100%);
+  opacity: 0;
+}
+
+.slide-leave-to {
+  transform: translateX(-100%);
+  opacity: 0;
+}
